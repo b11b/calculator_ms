@@ -1,0 +1,27 @@
+html, body {
+    height: 100%;
+    margin: 0;
+}
+
+.container {
+    display: grid;
+    grid-template-columns: 4fr 1fr;
+    grid-template-rows: 1fr 8fr;
+    gap: 5px;
+    height: 100vh;
+    background-color: rgb(77, 78, 80);
+    padding: 10px;
+    box-sizing: border-box;
+}
+
+.container div {
+    background-color: #f1f1f1;
+    text-align: center;
+    padding: 10px;
+    font-size: 30px;
+  }
+
+.header {
+    grid-column-start: 1;
+    grid-column-end: 3;
+  }
