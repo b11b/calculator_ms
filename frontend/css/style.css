@@ -6,7 +6,7 @@ html, body {
 .container {
     display: grid;
     grid-template-columns: 4fr 1fr;
-    grid-template-rows: 1fr 8fr;
+    grid-template-rows: auto 1fr;
     gap: 5px;
     height: 100vh;
     background-color: rgb(77, 78, 80);
@@ -14,9 +14,9 @@ html, body {
     box-sizing: border-box;
 }
 
-.container div {
-    background-color: #f1f1f1;
-    text-align: center;
+.container div.box {
+    background-color: #d3d3d3;
+    text-align: left;
     padding: 10px;
     font-size: 30px;
   }
@@ -25,3 +25,40 @@ html, body {
     grid-column-start: 1;
     grid-column-end: 3;
   }
+
+#ComputingSection {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    align-items: flex-start;
+    justify-content: flex-start;
+}
+
+.input-fields {
+    height: 40px;
+    width: 40px;
+
+    font-size: 20px;   
+    line-height: 40px;   
+    padding: 0 5px;
+
+    box-sizing: content-box;
+}
+
+.hidden-option {
+    visibility: hidden;
+}
+
+select {
+    font-size: 20px;   
+    line-height: 40px;   
+    padding: 0 5px;
+}
+
+select .operation {
+    width: 40px;
+}
+
+select .brackets{
+    width: 40px;
+}
