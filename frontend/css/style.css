@@ -45,10 +45,6 @@ html, body {
     box-sizing: content-box;
 }
 
-.hidden-option {
-    visibility: ;
-}
-
 button:disabled {
     background-color: #aaa;
     color: #666;
