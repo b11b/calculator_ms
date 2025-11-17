@@ -1,13 +1,13 @@
 def calculate_result(part: list, sign: str) -> str:
     i = 1
     result = float(part[0])
-    while i < (len(part)-1):
+    while i < (len(part)-2):
         if sign == "-":
             result -= float(part[i])
         elif sign == "/":
             result /= float(part[i])
         elif sign == "*":
-            result /= float(part[i])
+            result *= float(part[i])
         elif sign == "+":
             result += float(part[i])
         i += 1
@@ -31,15 +31,15 @@ def search_adress(mark: str, base_url: str) -> str:
 
     return url
 
-def place_result(expression: list, result: str) -> list:
+def place_result(expression: list, result: str, mark: str) -> list:
     i, j = 0, 0
     while i < len(expression)-1:
-        if "x" in expression[i]:
+        if mark in expression[i]:
             break
         else:
             i+=1
     while j < len(expression[i])-1:
-        if expression[i][j] == "x":
+        if expression[i][j] == mark:
             expression[i][j] = result
             break
         else:

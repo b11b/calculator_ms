@@ -9,12 +9,14 @@ def seporate_operation(operation: str) -> tuple[str,str]:
         elif operation[i]==")":
             j=i
     temp = operation[k+1:j]
-    temp2 = operation[:k] + "x" + operation[j+1:]
+    temp2 = operation[:k] + "x_reserved" + operation[j+1:]
     return temp, temp2
     
  
-def atomic_operation(operation: str, operators: str) -> tuple[list, str]:
+def atomic_operation(operation: str, operators: str, var_counter_start: int) -> tuple[list, str, int]:
     result = []
+    i = 0
+    var_counter = var_counter_start
 
     i = 0
     while i < len(operation):
@@ -42,29 +44,68 @@ def atomic_operation(operation: str, operators: str) -> tuple[list, str]:
 
                 chain.append(right)
                 k = m
+
+            x_var = f'x{var_counter}'
+            var_counter +=1
             chain.append(op)
-            operation = operation[:j+1] + "x" + operation[k:]
+            chain.append(x_var)
+            operation = operation[:j+1] + x_var + operation[k:]
 
             result.append(chain)
             i = j + 2
         else:
             i += 1
 
-    return result, operation
+    return result, operation, var_counter
 
-def temp_result(expression:str):
-    result, new_op = atomic_operation(expression, "/*")
-    temp, _ = atomic_operation(new_op, "+-")
+
+def temp_result(expression: str, var_counter_start: int):
+    result, new_op, var_counter = atomic_operation(expression, "/*", var_counter_start)
+    temp, _, var_counter = atomic_operation(new_op, "+-", var_counter)
+
     result.extend(temp)
-    return result
+    return result, var_counter
 
     
 def form_result_list(expression: str) -> list:
     result = []
+    var_counter = 1
+
     if "(" in expression:
-        exp1, exp2 = seporate_operation(expression)
-        result.extend(temp_result(exp1))
-        result.extend(temp_result(exp2))
+        exp1, exp2= seporate_operation(expression)
+
+        temp1, var_counter = temp_result(exp1, var_counter)
+        result.extend(temp1)
+
+        var_counter -= 1
+        change_x = f"x{var_counter}"
+        var_counter += 1
+
+        exp2_final = exp2.replace("x_reserved", change_x)
+
+        temp2, var_counter = temp_result(exp2_final, var_counter)
+        result.extend(temp2)
     else:
-        result.extend(temp_result(expression))
+        res, _ = temp_result(expression, var_counter)
+        result.extend(res)
+
     return result
+
+
+def search_adress(mark: str, base_url: str) -> str:
+    if mark == "/":
+        address = "/divide"
+        port = ":5002"
+    elif mark == "*":
+        address = "/multiplication"
+        port = ":5003"
+    elif mark == "+":
+        address = "/add"
+        port = ":5001"
+    elif mark == "-":
+        address = "/substraction"
+        port = ":5005"
+    
+    url = base_url+port+address
+
+    return url

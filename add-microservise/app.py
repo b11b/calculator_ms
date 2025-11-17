@@ -22,7 +22,9 @@ def add_numbers():
             return jsonify({"error": "Enter the valid expression"}), 400
         
         expression = data['expression_order']
-        result = calculate_result(expression.pop(0), "-")
+        mark = expression[0][-1]
+
+        result = calculate_result(expression.pop(0), "+")
 
         if expression == []:
             url = BASE_URL+":5004"+"/job_result"
@@ -32,11 +34,9 @@ def add_numbers():
             requests.post(url=url, headers=HEADER, data=json_answer)
             return jsonify({"status": "end calculation"})
         
-        print(expression)
-        new_expression = place_result(expression, result)
-        print(new_expression)
+        new_expression = place_result(expression, result, mark)
         
-        url = search_adress(new_expression[0][-1], BASE_URL)
+        url = search_adress(new_expression[0][-2], BASE_URL)
         
         answer['job_id']=data['job_id']
         answer['expression_order']=new_expression
@@ -54,6 +54,7 @@ def add_numbers():
         }), 200
     
     except Exception as e:
+        print(str(e))
         return jsonify({"error": str(e)}), 500
 
 

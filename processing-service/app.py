@@ -1,5 +1,5 @@
 from flask import Flask, jsonify, request
-from utils import form_result_list
+from utils import form_result_list, search_adress
 import uuid
 import requests
 import json
@@ -28,31 +28,17 @@ def prepare():
         job_id = str(uuid.uuid4())
 
         jobs[job_id] = {"status": "processing", "result": None}
-
-        temp = expression[0][-1]
-        if temp == "/":
-            address = "/divide"
-            port = ":5002"
-        elif temp == "*":
-            address = "/multiplication"
-            port = ":5003"
-        elif temp == "+":
-            address = "/add"
-            port = ":5001"
-        elif temp == "-":
-            address = "/substraction"
-            port = ":5005"
         
-        url = BASE_URL+port+address
+        url = search_adress(expression[0][-2], BASE_URL)
 
         answer['job_id']=job_id
         answer['expression_order']=expression
-
         json_answer = json.dumps(answer)
+
         try:
             requests.post(url=url, headers=HEADER, data=json_answer)
         except:
-            miss = f'Service unavailable: {address[1:]}'
+            miss = f'Service unavailable: {url.split('/')[-1]}'
             return jsonify({"error": miss}), 503
         return jsonify({
             "job_id": job_id,

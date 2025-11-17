@@ -22,6 +22,7 @@ def divide_numbers():
             return jsonify({"error": "Enter the valid expression"}), 400
         
         expression = data['expression_order']
+        mark = expression[0][-1]
 
         temp_exp = expression.pop(0)
         if "0" in temp_exp[1:]:
@@ -37,11 +38,9 @@ def divide_numbers():
             requests.post(url=url, headers=HEADER, data=json_answer)
             return jsonify({"status": "end calculation"})
         
-        print(expression)
-        new_expression = place_result(expression, result)
-        print(new_expression)
+        new_expression = place_result(expression, result, mark)
 
-        url = search_adress(new_expression[0][-1], BASE_URL)
+        url = search_adress(new_expression[0][-2], BASE_URL)
         
         answer['job_id']=data['job_id']
         answer['expression_order']=new_expression
@@ -59,6 +58,7 @@ def divide_numbers():
         }), 200
     
     except Exception as e:
+        print(str(e))
         return jsonify({"error": str(e)}), 500
 
 
