@@ -28,9 +28,10 @@ html, body {
 
 #ComputingSection {
     display: flex;
+    flex-direction: column;
     flex-wrap: wrap;
     gap: 5px;
-    align-items: flex-start;
+    align-items: stretch;
     justify-content: flex-start;
 }
 
@@ -50,4 +51,58 @@ button:disabled {
     color: #666;
     cursor: not-allowed;
     opacity: 0.6;
+}
+
+#result {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: 100%;
+}
+
+.result-header {
+    display: flex;
+    justify-content: flex-start; 
+}
+
+.result-content {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    width: 100%;
+}
+
+.result-content {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    width: 90%;
+    padding: 10px;
+    background-color: #d3d3d3;
+    border: 1px solid #d3d3d3;
+    border-radius: 5px;
+    margin-bottom: 10px;
+}
+
+.button-clear {
+    width: 8ch;
+    height: 25px;
+    flex-shrink: 0;
+}
+
+.button-save {
+    width: 7ch;
+    height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.template {
+    display: none !important;
+}
+
+.hidden_divresult {
+    visibility: hidden;
 }

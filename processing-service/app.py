@@ -10,9 +10,19 @@ jobs = {}
 BASE_URL = "http://127.0.0.1"
 HEADER = {"Content-type": "application/json"}
 
+
+@app.after_request
+def after_request(response):
+    response.headers.add('Access-Control-Allow-Origin', 'http://127.0.0.1:8080')
+    response.headers.add('Access-Control-Allow-Headers', 'Content-Type,Authorization')
+    response.headers.add('Access-Control-Allow-Methods', 'GET,PUT,POST,DELETE,OPTIONS')
+    return response
+
+
 @app.route('/health', methods=['GET'])
 def health_check():
     return jsonify({"status": "healthy", "service":"processing"})
+
 
 @app.route('/calculate', methods=['POST'])
 def prepare():
@@ -24,7 +34,7 @@ def prepare():
             return jsonify({"error": "Enter the valid expression"}), 400
         
         expression = form_result_list(data["expression"])
-        print(expression)
+
         job_id = str(uuid.uuid4())
 
         jobs[job_id] = {"status": "processing", "result": None}
@@ -48,6 +58,7 @@ def prepare():
     except Exception as e:
         return jsonify({"error": str(e)}), 500
 
+
 @app.route('/job_result', methods=['POST'])
 def job_result():
     data = request.get_json()
@@ -57,9 +68,11 @@ def job_result():
     jobs[job_id] = {"status": "done", "result": result}
     return jsonify({"status": "receive"})
 
+
 @app.route('/job/<job_id>', methods=['GET'])
 def get_job(job_id):
     return jsonify(jobs.get(job_id, {"error": "not found"}))
+
 
 if __name__ == '__main__':
     app.run(host='0.0.0.0', port=5004, debug=True)
