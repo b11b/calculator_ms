@@ -1,3 +1,5 @@
+const PROCESSOR_URL = 'http://localhost:5004';
+
 export function unlockSubmitButton() {
     const computingSection = document.getElementById('ComputingSection');
     const submitButton = computingSection.querySelector('button');
@@ -27,7 +29,7 @@ function eraseInputAfterSubmit(callback) {
 export function extractExpression() {
     eraseInputAfterSubmit((expression) => {
         const expressionToShow = expression
-        fetch('http://127.0.0.1:5004/calculate', {
+        fetch(`${PROCESSOR_URL}/calculate`, {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json',
@@ -61,7 +63,7 @@ export function extractExpression() {
 function pollJobStatus(jobId) {
     return new Promise((resolve, reject) => {
         const checkStatus = () => {
-            fetch(`http://127.0.0.1:5004/job/${jobId}`)
+            fetch(`${PROCESSOR_URL}/job/${jobId}`)
                 .then(response => {
                     if (!response.ok) {
                         throw new Error(`HTTP error! status: ${response.status}`);
@@ -69,8 +71,6 @@ function pollJobStatus(jobId) {
                     return response.json();
                 })
                 .then(data => {
-                    console.log('Job status:', data);
-                    
                     if (data.status === "done") {
                         resolve(data.result);
                     } else if (data.status === "accept" || data.status === "processing") {

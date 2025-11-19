@@ -1,16 +1,16 @@
 from flask import Flask, jsonify, request
 from utils import sql_connect, sql_insert, sql_select, make_dict
-import requests
-import json
+import os
 
 app = Flask(__name__)
 
 BASE_URL = "http://127.0.0.1"
 HEADER = {"Content-type": "application/json"}
+FRONTEND_ORIGIN = os.getenv("FRONTEND_ORIGIN", "http://127.0.0.1:8080")
 
 @app.after_request
 def after_request(response):
-    response.headers.add('Access-Control-Allow-Origin', 'http://127.0.0.1:8080')
+    response.headers.add('Access-Control-Allow-Origin', FRONTEND_ORIGIN)
     response.headers.add('Access-Control-Allow-Headers', 'Content-Type,Authorization')
     response.headers.add('Access-Control-Allow-Methods', 'GET,PUT,POST,DELETE,OPTIONS')
     return response
@@ -44,4 +44,4 @@ def get_history():
         return jsonify({"error": str(e)}), 500
 
 if __name__ == '__main__':
-    app.run(host='0.0.0.0', port=5005, debug=True)
+    app.run(host='0.0.0.0', port=5006, debug=True)

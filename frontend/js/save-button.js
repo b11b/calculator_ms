@@ -1,3 +1,5 @@
+const STORE_URL = 'http://localhost:5006';
+
 export function setupSaveButtons() {
     document.addEventListener('click', function(event) {
         if (event.target.classList.contains('button-save')) {
@@ -11,7 +13,7 @@ export function setupSaveButtons() {
 }
 
 function saveExpression(expression, saveButton) {
-    fetch('http://127.0.0.1:5005/storeOperation', {
+    fetch(`${STORE_URL}/storeOperation`, {
         method: 'POST',
         headers: {
             'Content-Type': 'application/json',
@@ -36,7 +38,7 @@ function saveExpression(expression, saveButton) {
 }
 
 export function loadSavedExpressions() {
-    fetch('http://127.0.0.1:5005/get_history')
+    fetch(`${STORE_URL}/get_history`)
     .then(response => {
         if (!response.ok) {
             throw new Error(`HTTP error! status: ${response.status}`);

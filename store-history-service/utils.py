@@ -1,12 +1,13 @@
 import psycopg2
+import os
 
 def sql_connect():
     conn = psycopg2.connect(
-        dbname="calculator",
-        user="calc_user",
-        password="gfhjkm1",
-        host="localhost",
-        port=5433
+        dbname=os.getenv("POSTGRES_DB", "calculator"),
+        user=os.getenv("POSTGRES_USER", "calc_user"),
+        password=os.getenv("POSTGRES_PASSWORD", "gfhjkm1"),
+        host=os.getenv("POSTGRES_HOST", "postgress_for_calc"),
+        port=os.getenv("POSTGRES_PORT", 5432)
     )
 
     cursor = conn.cursor()

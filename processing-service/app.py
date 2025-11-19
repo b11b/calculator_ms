@@ -3,17 +3,19 @@ from utils import form_result_list, search_adress
 import uuid
 import requests
 import json
+import os
 
 app = Flask(__name__)
 
 jobs = {}
 BASE_URL = "http://127.0.0.1"
 HEADER = {"Content-type": "application/json"}
+FRONTEND_ORIGIN = os.getenv("FRONTEND_ORIGIN", "http://127.0.0.1:8080")
 
 
 @app.after_request
 def after_request(response):
-    response.headers.add('Access-Control-Allow-Origin', 'http://127.0.0.1:8080')
+    response.headers.add('Access-Control-Allow-Origin', FRONTEND_ORIGIN)
     response.headers.add('Access-Control-Allow-Headers', 'Content-Type,Authorization')
     response.headers.add('Access-Control-Allow-Methods', 'GET,PUT,POST,DELETE,OPTIONS')
     return response
@@ -39,16 +41,18 @@ def prepare():
 
         jobs[job_id] = {"status": "processing", "result": None}
         
-        url = search_adress(expression[0][-2], BASE_URL)
+        url = search_adress(expression[0][-2])
 
         answer['job_id']=job_id
         answer['expression_order']=expression
         json_answer = json.dumps(answer)
+        print(json_answer)
+        print(url)
 
         try:
             requests.post(url=url, headers=HEADER, data=json_answer)
         except:
-            miss = f'Service unavailable: {url.split('/')[-1]}'
+            miss = f'Service unavailable: {url.split("/")[-1]}'
             return jsonify({"error": miss}), 503
         return jsonify({
             "job_id": job_id,

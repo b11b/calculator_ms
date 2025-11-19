@@ -2,6 +2,7 @@ from flask import Flask, jsonify, request
 import requests
 import json
 from logic import calculate_result, search_adress, place_result
+import os
 
 app = Flask(__name__)
 
@@ -27,7 +28,7 @@ def add_numbers():
         result = calculate_result(expression.pop(0), "+")
 
         if expression == []:
-            url = BASE_URL+":5004"+"/job_result"
+            url = f'http://{os.getenv("PROC_SERVICE")}:5004/job_result'
             answer['job_id']=data['job_id']
             answer['result']=result
             json_answer = json.dumps(answer)
@@ -36,7 +37,7 @@ def add_numbers():
         
         new_expression = place_result(expression, result, mark)
         
-        url = search_adress(new_expression[0][-2], BASE_URL)
+        url = search_adress(new_expression[0][-2])
         
         answer['job_id']=data['job_id']
         answer['expression_order']=new_expression
@@ -45,7 +46,7 @@ def add_numbers():
         try:
             requests.post(url=url, headers=HEADER, data=json_answer)
         except:
-            miss = f'Service unavailable: {url.split('/')[-1]}'
+            miss = f'Service unavailable: {url.split("/")[-1]}'
             return jsonify({"error": miss}), 503
 
         return jsonify({

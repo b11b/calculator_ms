@@ -13,3 +13,104 @@ services:
     volumes:
       - E:\postgress_volume:/var/lib/postgresql/data
     restart: unless-stopped
+  # Service Add
+  add-service:
+    build: ./add-microservice
+    container_name: add_service
+    environment:
+      DIV_SERVICE: div_service
+      MULT_SERVICE: mult_service
+      ADD_SERVICE: add_service
+      SUB_SERVICE: sub_service
+      PROC_SERVICE: proc_service
+    ports:
+      - "5001:5001"
+    depends_on:
+      - processing-service
+    restart: unless-stopped
+
+  # Service Div
+  divide-service:
+    build: ./divide-microservice
+    container_name: div_service
+    environment:
+      DIV_SERVICE: div_service
+      MULT_SERVICE: mult_service
+      ADD_SERVICE: add_service
+      SUB_SERVICE: sub_service
+      PROC_SERVICE: proc_service
+    ports:
+      - "5002:5002"
+    depends_on:
+      - processing-service
+    restart: unless-stopped
+
+  # Service Mult
+  multiplacation-service:
+    build: ./multiplacation-microservice
+    container_name: mult_service
+    environment:
+      DIV_SERVICE: div_service
+      MULT_SERVICE: mult_service
+      ADD_SERVICE: add_service
+      SUB_SERVICE: sub_service
+      PROC_SERVICE: proc_service
+    ports:
+      - "5003:5003"
+    depends_on:
+      - processing-service
+    restart: unless-stopped
+
+  # Service Sub
+  substraction-service:
+    build: ./substraction-microservice
+    container_name: sub_service
+    environment:
+      DIV_SERVICE: div_service
+      MULT_SERVICE: mult_service
+      ADD_SERVICE: add_service
+      SUB_SERVICE: sub_service
+      PROC_SERVICE: proc_service
+    ports:
+      - "5005:5005"
+    depends_on:
+      - processing-service
+    restart: unless-stopped
+
+  # Processor
+  processing-service:
+    build: ./processing-service
+    container_name: proc_service
+    environment:
+      DIV_SERVICE: div_service
+      MULT_SERVICE: mult_service
+      ADD_SERVICE: add_service
+      SUB_SERVICE: sub_service
+      FRONTEND_ORIGIN: http://localhost:8080
+    ports:
+      - "5004:5004"
+    restart: unless-stopped
+
+  # Store
+  store-service:
+    build: ./store-history-service
+    container_name: store_service
+    environment:
+      POSTGRES_HOST: postgress_for_calc
+      POSTGRES_USER: calc_user
+      POSTGRES_PASSWORD: gfhjkm1
+      POSTGRES_DB: calculator
+      FRONTEND_ORIGIN: http://localhost:8080
+    ports:
+      - "5006:5006"
+    depends_on:
+      - postgres
+    restart: unless-stopped
+
+  # Frontend
+  frontend:
+    build: ./frontend
+    container_name: frontend
+    ports:
+      - "8080:8000"  # проброс порта http.server
+    restart: unless-stopped

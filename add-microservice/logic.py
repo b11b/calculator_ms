@@ -1,3 +1,5 @@
+import os
+
 def calculate_result(part: list, sign: str) -> str:
     i = 1
     result = float(part[0])
@@ -13,21 +15,25 @@ def calculate_result(part: list, sign: str) -> str:
         i += 1
     return str(result)
 
-def search_adress(mark: str, base_url: str) -> str:
+def search_adress(mark: str) -> str:
     if mark == "/":
         address = "/divide"
+        base_url = os.getenv("DIV_SERVICE")
         port = ":5002"
     elif mark == "*":
         address = "/multiplication"
+        base_url = os.getenv("MULT_SERVICE")
         port = ":5003"
     elif mark == "+":
         address = "/add"
+        base_url = os.getenv("ADD_SERVICE")
         port = ":5001"
     elif mark == "-":
         address = "/substraction"
+        base_url = os.getenv("SUB_SERVICE")
         port = ":5005"
     
-    url = base_url+port+address
+    url = f'http://{base_url}{port}{address}'
 
     return url
 
