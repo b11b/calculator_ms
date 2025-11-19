@@ -1,0 +1,15 @@
+version: '3.9'
+
+services:
+  postgres:
+    build: ./postgress
+    container_name: postgress_for_calc
+    environment:
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: admin
+      POSTGRES_DB: postgres
+    ports:
+      - "5432:5432"
+    volumes:
+      - E:\postgress_volume:/var/lib/postgresql/data
+    restart: unless-stopped
