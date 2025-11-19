@@ -13,14 +13,13 @@ def sql_connect():
     return cursor, conn
 
 def sql_insert(cursor, conn, full_expression: str):
-    sql_query = f"insert into calculate_history (id_user, expression) values (1, '{full_expression}');"
+    sql_query = f"insert into calculate_history (id_user, expression, result) values (1, '{full_expression}', 'temp');"
 
     try: 
         cursor.execute(sql_query)
         conn.commit()
-        print("Sucsess")
     except Exception as e:
-        print(f'Failed by reason: {e}')
+        raise
     
     finally:
         cursor.close()
