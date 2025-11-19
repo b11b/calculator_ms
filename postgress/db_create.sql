@@ -1,0 +1,35 @@
+CREATE DATABASE calculator;
+
+\connect calculator;
+
+CREATE TABLE IF NOT EXISTS users (
+    id SERIAL PRIMARY KEY,
+    "name" VARCHAR(255) NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS calculate_history (
+    id SERIAL PRIMARY KEY,
+    id_user INT NOT NULL,
+    expression VARCHAR(255) NOT NULL,
+    result VARCHAR(255) NOT NULL,
+
+    FOREIGN KEY (id_user) REFERENCES users(id)
+);
+
+INSERT INTO users("name") VALUES ('Admin'); 
+
+CREATE USER calc_user WITH PASSWORD 'gfhjkm1';
+
+GRANT CONNECT ON DATABASE calculator TO calc_user;
+
+GRANT USAGE ON SCHEMA public TO calc_user;
+
+GRANT SELECT, INSERT, UPDATE, DELETE ON ALL TABLES IN SCHEMA public TO calc_user;
+
+GRANT USAGE, SELECT ON ALL SEQUENCES IN SCHEMA public TO calc_user;
+
+ALTER DEFAULT PRIVILEGES IN SCHEMA public
+GRANT SELECT, INSERT, UPDATE, DELETE ON TABLES TO calc_user;
+
+ALTER DEFAULT PRIVILEGES IN SCHEMA public
+GRANT USAGE, SELECT ON SEQUENCES TO calc_user;
