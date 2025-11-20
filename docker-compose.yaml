@@ -11,7 +11,7 @@ services:
     ports:
       - "5433:5432"
     volumes:
-      - E:\postgress_volume:/var/lib/postgresql/data
+      - ${PGDATA_PATH}:/var/lib/postgresql/data
     restart: unless-stopped
   # Service Add
   add-service:
@@ -112,5 +112,5 @@ services:
     build: ./frontend
     container_name: frontend
     ports:
-      - "8080:8000"  # проброс порта http.server
+      - "8080:8000"  
     restart: unless-stopped
